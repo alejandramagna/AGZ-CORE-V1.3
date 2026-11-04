@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>AGZ-Core v1.3 · Briefing de sesión</title>
+<link rel="icon" type="image/x-icon" href="https://cdn.jsdelivr.net/gh/alejandramagna/CIDIBOOK---EINFOCUS@main/favicon%20In-Focus.ico" />
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.18/400.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.18/700.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.18/900.css" rel="stylesheet">
+<style>
+:root {
+  --cb:#AFCFE8; --cr:#A80033; --cy:#F9B700; --cg:#14552B;
+  --cd:#3D3D55; --clb:#92D5E2; --cbg:#EDEDF3; --cbdr:#D2DCE2;
+  --tm:#4A5568; --tmu:#5a6b7e; --td:#1A202C;
+  --ok:#2e8540; --warn:#d69e00; --pending:#8a95a3;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{-webkit-tap-highlight-color:transparent}
+body{
+  font-family:'Inter',sans-serif; background:var(--cbg); color:var(--tm);
+  line-height:1.6; min-height:100vh; display:flex; flex-direction:column;
+  -webkit-font-smoothing:antialiased;
+}
+.wo{position:relative; padding:6px; padding-top:max(6px,env(safe-area-inset-top));
+  padding-bottom:max(6px,env(safe-area-inset-bottom));
+  padding-left:max(6px,env(safe-area-inset-left));
+  padding-right:max(6px,env(safe-area-inset-right));
+  min-height:100vh; background:var(--cd); display:flex; flex-direction:column}
+.wi{background:var(--cbg); border-radius:6px; overflow:hidden; flex:1;
+  display:flex; flex-direction:column; box-shadow:0 6px 20px rgba(0,0,0,.12)}
+.hw{display:block; width:100%; line-height:0; background:var(--clb);
+  border-bottom:3px solid var(--clb)}
+.hw img{display:block; width:100%; height:auto; max-width:100%}
+main{flex:1; padding:2rem 1.5rem 2.5rem; background:var(--cbg)}
+.ct{max-width:1000px; margin:0 auto; width:100%}
+
+/* ── HEADER ── */
+.chg{text-align:center; margin-bottom:24px}
+.ctt{font-size:clamp(1.6rem,4vw,2.4rem); font-weight:900; color:#2D3748;
+  letter-spacing:-1px; line-height:1.15; margin-bottom:6px}
+.cst{font-size:clamp(.95rem,2.5vw,1.1rem); font-weight:700; color:var(--tmu)}
+.badge{display:inline-flex; align-items:center; gap:6px; margin-top:10px;
+  padding:5px 16px; border-radius:50px; background:var(--cd); color:#B0E8FF;
+  font-size:.78rem; font-weight:800; letter-spacing:.5px}
+
+/* ── ACTION BAR ── */
+.actions{display:flex; flex-wrap:wrap; gap:10px; justify-content:center;
+  margin:0 auto 28px; max-width:1000px}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  font-family:'Inter',sans-serif; font-weight:800; font-size:.86rem;
+  padding:11px 20px; border-radius:50px; cursor:pointer; outline:none;
+  border:1.5px solid transparent; transition:background-color .18s ease,
+  border-color .18s ease, color .18s ease; min-height:44px; touch-action:manipulation;
+  text-decoration:none; user-select:none}
+.btn svg{width:16px; height:16px; flex-shrink:0}
+.btn-primary{background:var(--cg); color:#fff; border-color:var(--cg)}
+.btn-primary:hover{background:#0e3e1f; border-color:#0e3e1f}
+.btn-secondary{background:#fff; color:var(--cd); border-color:var(--cd)}
+.btn-secondary:hover{background:var(--clb); border-color:var(--clb); color:var(--cd)}
+.btn-ghost{background:transparent; color:var(--cd); border-color:var(--cbdr)}
+.btn-ghost:hover{background:var(--cbdr); border-color:var(--cbdr)}
+.btn:active{transform:scale(.97)}
+.btn.copied{background:var(--ok); border-color:var(--ok); color:#fff}
+
+/* ── SECTION CARDS ── */
+.section{background:#fff; border:1.5px solid var(--cbdr); border-radius:14px;
+  padding:24px 26px; margin-bottom:20px; border-left:5px solid var(--clb)}
+.section.section-decision{border-left-color:var(--cg)}
+.section.section-arch{border-left-color:var(--cd)}
+.section.section-phases{border-left-color:var(--cy)}
+.section.section-rules{border-left-color:var(--cr)}
+.section.section-roles{border-left-color:var(--clb)}
+.section.section-accept{border-left-color:var(--cg)}
+.section.section-state{border-left-color:var(--cy); background:#fffdf6}
+.section.section-prompt{border-left-color:var(--cr); background:#fff5f7}
+
+.section-title{display:flex; align-items:center; gap:10px; margin-bottom:16px;
+  font-size:1.15rem; font-weight:900; color:var(--cd); letter-spacing:-.2px}
+.section-title .num{display:inline-flex; align-items:center; justify-content:center;
+  width:30px; height:30px; border-radius:50%; background:var(--cd); color:#B0E8FF;
+  font-size:.82rem; font-weight:900; flex-shrink:0}
+.section-sub{font-size:.9rem; color:var(--tmu); margin-bottom:14px; font-weight:500}
+
+h3{font-size:.98rem; font-weight:900; color:var(--cd); margin:18px 0 8px; letter-spacing:-.1px}
+h3:first-child{margin-top:0}
+p{margin-bottom:10px; font-size:.94rem}
+p:last-child{margin-bottom:0}
+ul, ol{margin:8px 0 10px 22px; font-size:.92rem}
+li{margin-bottom:5px}
+strong{color:var(--cd); font-weight:800}
+code{background:rgba(61,61,85,.08); padding:1px 7px; border-radius:5px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:.85em; font-weight:600; color:var(--cd)}
+
+/* ── DECISION LIST ── */
+.decision-list{counter-reset:dec; list-style:none; margin:0; padding:0}
+.decision-list li{counter-increment:dec; position:relative; padding:10px 0 10px 44px;
+  font-size:.94rem; line-height:1.55; border-bottom:1px dashed var(--cbdr)}
+.decision-list li:last-child{border-bottom:none}
+.decision-list li::before{content:counter(dec); position:absolute; left:0; top:10px;
+  width:28px; height:28px; border-radius:50%; background:var(--cg); color:#fff;
+  display:inline-flex; align-items:center; justify-content:center;
+  font-size:.78rem; font-weight:900; line-height:1}
+
+/* ── FILE TREE ── */
+.tree{background:#1e293b; color:#e2e8f0; padding:18px 20px; border-radius:10px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:.82rem; line-height:1.7; overflow-x:auto; white-space:pre;
+  margin:12px 0; border:1.5px solid #0f172a}
+.tree .folder{color:#92D5E2; font-weight:700}
+.tree .file{color:#e2e8f0}
+.tree .comment{color:#64748b; font-style:italic}
+
+/* ── TABLE ── */
+.table-wrap{overflow-x:auto; border-radius:10px; border:1.5px solid var(--cbdr);
+  margin:12px 0; -webkit-overflow-scrolling:touch}
+table{width:100%; border-collapse:collapse; font-size:.88rem; min-width:560px}
+th{background:var(--cd); color:#fff; padding:10px 12px; text-align:left;
+  font-weight:800; font-size:.8rem; letter-spacing:.3px}
+td{padding:10px 12px; border-bottom:1px solid var(--cbdr); vertical-align:top}
+tr:nth-child(even) td{background:#f8fafc}
+tr:last-child td{border-bottom:none}
+
+/* ── PHASE PILLS ── */
+.pill-state{display:inline-flex; align-items:center; justify-content:center;
+  padding:3px 11px; border-radius:50px; font-size:.72rem; font-weight:900;
+  letter-spacing:.4px; white-space:nowrap}
+.pill-state.pending{background:#eef1f4; color:var(--pending)}
+.pill-state.active{background:#fff4d6; color:#7a5c00}
+.pill-state.done{background:#e4f2e8; color:var(--ok)}
+.pill-state.warn{background:#fde8ec; color:var(--cr)}
+
+/* ── ROLE CARDS ── */
+.roles-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));
+  gap:14px; margin:12px 0}
+.role-card{padding:18px 20px; border-radius:12px; border:1.5px solid var(--cbdr);
+  background:#fafcfe}
+.role-card.deepseek{border-top:4px solid #5b6cff}
+.role-card.google{border-top:4px solid var(--cy)}
+.role-card.teacher{border-top:4px solid var(--cg)}
+.role-card h4{font-size:.95rem; font-weight:900; color:var(--cd); margin-bottom:8px}
+.role-card p{font-size:.85rem; color:var(--tm); line-height:1.55; margin:0}
+.role-card ul{font-size:.85rem; margin:6px 0 0 18px; padding:0}
+.role-card li{margin-bottom:4px}
+
+/* ── FLOW ── */
+.flow{display:flex; flex-direction:column; gap:8px; margin:12px 0;
+  padding:16px 20px; background:#f8fafc; border-radius:10px;
+  border:1.5px solid var(--cbdr)}
+.flow-step{display:flex; align-items:flex-start; gap:12px; font-size:.88rem}
+.flow-step .flow-num{display:inline-flex; align-items:center; justify-content:center;
+  width:24px; height:24px; border-radius:50%; background:var(--cd); color:#fff;
+  font-size:.72rem; font-weight:900; flex-shrink:0; line-height:1}
+
+/* ── EDITABLE AREAS ── */
+.editable{background:#fff; border:2px dashed var(--cy); border-radius:10px;
+  padding:16px 18px; margin:10px 0; font-size:.9rem; min-height:80px;
+  outline:none; transition:border-color .18s ease, background-color .18s ease}
+.editable:focus{border-color:var(--cg); background:#f8fff9; border-style:solid}
+.editable:empty::before{content:attr(data-placeholder); color:var(--tmu);
+  font-style:italic; pointer-events:none}
+.editable-hint{font-size:.75rem; color:var(--tmu); font-style:italic;
+  margin-top:6px; display:flex; align-items:center; gap:6px}
+.editable-hint svg{width:12px; height:12px; stroke:currentColor; fill:none;
+  stroke-width:2; stroke-linecap:round; stroke-linejoin:round; flex-shrink:0}
+
+/* ── CALLOUT ── */
+.callout{padding:14px 18px; border-radius:10px; margin:14px 0;
+  font-size:.88rem; line-height:1.55; display:flex; gap:12px; align-items:flex-start}
+.callout svg{width:18px; height:18px; flex-shrink:0; margin-top:2px;
+  stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round;
+  stroke-linejoin:round}
+.callout.info{background:rgba(146,213,226,.15); border-left:4px solid var(--clb); color:var(--cd)}
+.callout.warn{background:#fff4d6; border-left:4px solid var(--cy); color:#7a5c00}
+.callout.danger{background:#fde8ec; border-left:4px solid var(--cr); color:#8a0029}
+
+/* ── COPY TOAST ── */
+.toast{position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(80px);
+  background:var(--cg); color:#fff; padding:12px 22px; border-radius:50px;
+  font-weight:800; font-size:.88rem; box-shadow:0 10px 30px rgba(20,85,43,.35);
+  z-index:9999; opacity:0; transition:opacity .25s ease, transform .25s ease;
+  pointer-events:none; max-width:90vw}
+.toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+
+/* ── FOOTER ── */
+footer{display:block; border-top:3px solid var(--clb); background:var(--cd); margin-top:auto}
+.fw{display:block; width:100%; line-height:0; background:var(--cd)}
+.fw img{display:block; width:100%; height:auto; max-width:100%}
+.fc{font-family:'Inter',sans-serif; padding:6px 14px; background:var(--cd);
+  text-align:center; display:flex; align-items:center; justify-content:center;
+  gap:6px; flex-wrap:wrap; color:#A6AEC4; font-weight:400; line-height:1;
+  font-size:.62rem; letter-spacing:.4px}
+
+/* ── MOBILE ── */
+@media (max-width: 640px) {
+  main{padding:1.5rem .9rem 2rem}
+  .wo{padding:3px}
+  .section{padding:18px 16px; border-radius:12px}
+  .section-title{font-size:1.02rem}
+  .section-title .num{width:26px; height:26px; font-size:.76rem}
+  .roles-grid{grid-template-columns:1fr}
+  .btn{font-size:.8rem; padding:10px 16px}
+  .tree{font-size:.72rem; padding:14px 12px}
+  table{font-size:.82rem; min-width:520px}
+  th, td{padding:8px 10px}
+}
+
+/* ── PRINT ── */
+@media print {
+  body{background:#fff}
+  .wo{background:#fff; padding:0; min-height:0}
+  .wi{box-shadow:none; background:#fff}
+  .hw, .fw, footer, .actions, .toast{display:none !important}
+  main{padding:0; background:#fff}
+  .section{break-inside:avoid; page-break-inside:avoid; border:1px solid #ccc;
+    box-shadow:none; margin-bottom:14px}
+  .section-title .num{background:#333 !important; color:#fff !important}
+  .tree{background:#f4f4f4 !important; color:#000 !important}
+  .tree .folder{color:#0066cc !important}
+  .tree .comment{color:#666 !important}
+  th{background:#333 !important; color:#fff !important}
+  .editable{border:1px solid #ccc !important; min-height:auto}
+  .editable-hint, .callout svg{display:none}
+}
+
+/* Flat 2.0: hover solo en desktop */
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover{transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="wo">
+<div class="wi">
+
+<header class="hw">
+  <img src="https://cdn.jsdelivr.net/gh/alejandramagna/CIDIBOOK---EINFOCUS@main/CIDIBOOK%20-%20HEADER%20-%2001.jpg"
+       alt="CIDIBOOK - EINFOCUS" loading="eager">
+</header>
+
+<main>
+<div class="ct">
+
+<div class="chg">
+  <h1 class="ctt">AGZ-Core v1.3 · Briefing de sesión</h1>
+  <p class="cst">Documento base para cada sesión con Google AI Studio</p>
+  <span class="badge">v1.0 · Sesión 1 · Fase 0</span>
+</div>
+
+<div class="actions">
+  <button class="btn btn-primary" id="btnCopy" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+    Copiar briefing para Google AI Studio
+  </button>
+  <button class="btn btn-secondary" id="btnPrint" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+    Imprimir / Guardar PDF
+  </button>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SECCIÓN 1 · IDENTIDAD DEL PROYECTO
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="section" id="sec-identidad">
+  <h2 class="section-title"><span class="num">1</span>Identidad del proyecto</h2>
+  <p>Estoy unificando <strong>9 aplicaciones pedagógicas HTML</strong> (próximamente 10) en un Core compartido llamado <strong>AGZ-Core v1.3</strong>. Las apps son herramientas para docentes de idiomas: relojes, escala de notas, ruletas, formación de grupos, memoria, flashcards, vocabulario y material de estudio. Hoy cada app es un HTML autónomo de 68–248 KB que duplica ~30–60 % de código. El objetivo es tener una sola fuente de verdad y regenerar las 9 apps con un builder.</p>
+
+  <h3>Restricciones que no se negocian</h3>
+  <ul>
+    <li>Las apps finales deben seguir siendo <strong>HTML autónomos</strong> (se comparten por correo, pendrive, WhatsApp; funcionan sin internet).</li>
+    <li>Deben funcionar en <strong>celular, tablet y desktop</strong>.</li>
+    <li>La app más simple es <strong>Escala de Notas</strong>. La más compleja es <strong>Material de Estudio</strong> (IndexedDB, RTE, parser propio).</li>
+    <li>La docente es <strong>neófita en programación</strong> pero tiene criterio pedagógico excelente. Las explicaciones deben ser claras, sin jerga innecesaria.</li>
+  </ul>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SECCIÓN 2 · LAS 6 DECISIONES
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="section section-decision" id="sec-decisiones">
+  <h2 class="section-title"><span class="num">2</span>Las 6 decisiones tomadas</h2>
+  <p class="section-sub">No se cambian sin revisión explícita.</p>
+  <ol class="decision-list">
+    <li><strong>Arquitectura híbrida A+B</strong>: fuente modular en <code>agz-core/</code> + apps en <code>apps/XX-*/</code> + <code>builder.py</code> que produce HTML autónomo. CDN solo como opción de distribución, nunca como requisito.</li>
+    <li><strong>3 pilotos</strong> (no 1): Escala de Notas, Relojes, Flashcards. Cada uno valida una parte distinta del Core.</li>
+    <li><strong>Estilo Flat 2.0</strong>: botones planos (sin <code>box-shadow</code> difuso), hover solo en <code>@media (hover: hover)</code>, menos modales, bottom sheet en móvil, menos animaciones.</li>
+    <li><strong>Documentos primero</strong>: 5 documentos (inventario, especificación, matriz de pruebas, changelog, reglas) antes de escribir una línea de Core.</li>
+    <li><strong>10ª app pendiente de confirmar</strong> (probablemente la de quizzes).</li>
+    <li><strong>Repo Git + backup v1.2 congelado</strong> en <code>_backup_v1.2_fecha/</code>.</li>
+  </ol>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SECCIÓN 3 · ARQUITECTURA
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="section section-arch" id="sec-arquitectura">
+  <h2 class="section-title"><span class="num">3</span>Arquitectura</h2>
+
+  <div class="tree"><span class="folder">AGZ-CORE-V1.3/</span>
+├── <span class="folder">00-docs/</span>
+│   ├── <span class="file">00-inventario.md</span>
+│   ├── <span class="file">01-especificacion.md</span>
+│   ├── <span class="file">02-matriz-pruebas.md</span>
+│   ├── <span class="file">03-changelog.md</span>
+│   └── <span class="file">04-reglas.md</span>
+├── <span class="folder">agz-core/</span>                   <span class="comment">← fuente del Core</span>
+│   ├── <span class="file">agz-core.css</span>
+│   ├── <span class="file">agz-core.js</span>
+│   ├── <span class="file">agz-tts.js</span>
+│   ├── <span class="file">agz-help.js</span>
+│   ├── <span class="file">agz-export.js</span>
+│   ├── <span class="file">agz-symbols.svg</span>
+│   └── <span class="folder">assets/</span>
+├── <span class="folder">apps-source/</span>                <span class="comment">← apps limpias (solo lo propio)</span>
+│   ├── <span class="folder">00-prueba/</span>
+│   ├── <span class="folder">01-relojes/</span>
+│   ├── <span class="folder">02-escala-notas/</span>
+│   └── <span class="comment">...</span>
+├── <span class="folder">dist/</span>                       <span class="comment">← HTML finales (autónomos)</span>
+├── <span class="file">builder.py</span>
+└── <span class="folder">_backup_v1.2_2025-XX-XX/</span>    <span class="comment">← congelado</span></div>
+
+  <h3>Módulos del Core (13, en orden de dependencias)</h3>
+  <ol>
+    <li><code>AGZ.design</code> · tokens, tipografía, variables</li>
+    <li><code>AGZ.layout</code> · header, footer, contenedores</li>
+    <li><code>AGZ.ui</code> · botones, modales, toasts, loading</li>
+    <li><code>AGZ.utils</code> · helpers, focus trap, validaciones</li>
+    <li><code>AGZ.storage</code> · persistencia con prefijo <code>agz_&lt;appId&gt;_</code></li>
+    <li><code>AGZ.migration</code> · <code>cidi_*</code> → <code>agz_*</code></li>
+    <li><code>AGZ.audio</code> · WebAudio + recetas base</li>
+    <li><code>AGZ.clock</code> · HORA/CRONO/ALARMA + Web Worker</li>
+    <li><code>AGZ.export</code> · PNG/PDF con carga bajo demanda</li>
+    <li><code>AGZ.help</code> · guía rápida parametrizable</li>
+    <li><code>AGZ.tts</code> · motor TTS + selector de voces</li>
+    <li><code>AGZ.dataset</code> · file-drop + textarea + prompt IA</li>
+    <li><code>AGZ.student</code> · generador de App Estudiante</li>
+  </ol>
+
+  <p><strong>Builder</strong>: <code>builder.py</code> (~100 líneas) concatena Core + app → HTML autónomo.</p>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SECCIÓN 4 · LAS 10 FASES
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="section section-phases" id="sec-fases">
+  <h2 class="section-title"><span class="num">4</span>Las 10 fases (estado actualizado)</h2>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:60px">Fase</th>
+          <th>Descripción</th>
+          <th style="width:90px">Sesiones</th>
+          <th style="width:130px">Estado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>0</strong></td><td>Documentación y congelación (5 docs)</td><td>2–3</td><td><span class="pill-state pending">⬜ Pendiente</span></td></tr>
+        <tr><td><strong>1</strong></td><td>Core CSS (Flat 2.0)</td><td>4–6</td><td><span class="pill-state pending">⬜ Pendiente</span></td></tr>
+        <tr><td><strong>2</strong></td><td>Core JS básico (utils, ui, storage, audio, clock)</td><td>5–7</td><td><span class="pill-state pending">⬜ Pendiente</span></td></tr>
+        <tr><td><strong>3</strong></td><td>Módulos avanzados (export, help, tts, dataset, student)</td><td>5–7</td><td><span class="pill-state pending">⬜ Pendiente</span></td></tr>
+        <tr><td><strong>4</strong></td><td>Builder</td><td>1–2</td><td><span class="pill-state pending">⬜ Pendiente</span></td></tr>
+        <tr><td><strong>5</strong></td><td>3 pilotos (Escala, Relojes, Flashcards)</td><td>4–6</td><td><span class="pill-state pending">⬜ Pendiente</span></td></tr>
+        <tr><td><strong>6</strong></td><td>Grupo 1: Ruleta Simple, Ruleta Doble, En-Grupo</td><td>3–4</td><td><span class="pill-state pending">⬜ Pendiente</span></td></tr>
+        <tr><td><strong>7</strong></td><td>Grupo 2: Ayuda-Memoria, Vocabulario</td><td>3–4</td><td><span class="pill-state pending">⬜ Pendiente</span></td></tr>
+        <tr><td><strong>8</strong></td><td>Grupo 3: Material de Estudio</td><td>3–4</td><td><span class="pill-state pending">⬜ Pendiente</span></td></tr>
+        <tr><td><strong>9</strong></td><td>QA integral (4 dispositivos, escenarios críticos)</td><td>3–4</td><td><span class="pill-state pending">⬜ Pendiente</span></td></tr>
+        <tr><td><strong>10</strong></td><td>Publicación v1.3.0</td><td>1–2</td><td><span class="pill-state pending">⬜ Pendiente</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout info">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+    <div><strong>Punto de corte seguro:</strong> al terminar la Fase 5 ya hay Core validado + 3 pilotos + builder. Si te agotas, puedes parar ahí y retomar en otro momento.</div>
+  </div>
+
+  <p style="font-size:.82rem; color:var(--tmu); margin-top:12px">
+    <strong>Leyenda de estado:</strong>
+    <span class="pill-state pending" style="margin:0 4px">⬜ Pendiente</span>
+    <span class="pill-state active" style="margin:0 4px">🟡 En curso</span>
+    <span class="pill-state done" style="margin:0 4px">✅ Completada</span>
+    <span class="pill-state warn" style="margin:0 4px">⚠️ Con pendientes</span>
+  </p>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SECCIÓN 5 · LAS 6 REGLAS
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="section section-rules" id="sec-reglas">
+  <h2 class="section-title"><span class="num">5</span>Las 6 reglas de mantenimiento (contrato)</h2>
+  <ol class="decision-list">
+    <li><strong>Una sola fuente de verdad</strong>: ningún módulo compartido se corrige dentro de una app. Se corrige en el Core y se regenera con el builder.</li>
+    <li><strong>Ninguna app modifica el Core</strong>: solo lo configura, usa o amplía mediante interfaces autorizadas.</li>
+    <li><strong>Cada módulo está documentado</strong>: qué hace, cómo se inicializa, qué parámetros recibe, qué devuelve, qué dependencias tiene, qué apps lo usan, qué versión requiere.</li>
+    <li><strong>Versionado independiente</strong>: <code>AGZ-Core v1.3.0</code>, <code>AGZ-Relojes v1.3.0</code>, etc. Cada app declara la versión del Core que usa.</li>
+    <li><strong>No se introducen funcionalidades nuevas durante la migración</strong>: primero se estabiliza y homologa. Las funciones nuevas van a v1.4.</li>
+    <li><strong>Ninguna migración sin pruebas de regresión</strong>: una modificación en el Core no debe perjudicar las apps que ya funcionaban.</li>
+  </ol>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SECCIÓN 6 · ROLES Y PROTOCOLO
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="section section-roles" id="sec-roles">
+  <h2 class="section-title"><span class="num">6</span>Roles y protocolo de colaboración</h2>
+
+  <div class="roles-grid">
+    <div class="role-card deepseek">
+      <h4>DeepSeek · Arquitecto</h4>
+      <ul>
+        <li>Mantiene el plan maestro</li>
+        <li>Guarda coherencia entre sesiones</li>
+        <li>Detecta riesgos</li>
+        <li>Hace code review</li>
+        <li>Redacta documentación</li>
+      </ul>
+    </div>
+    <div class="role-card google">
+      <h4>Google AI Studio · Ejecutor</h4>
+      <ul>
+        <li>Propone Flat 2.0</li>
+        <li>Genera archivos grandes de código</li>
+        <li>Escribe el builder</li>
+        <li>Propone mejoras de UX</li>
+        <li>Abogado del usuario</li>
+      </ul>
+    </div>
+    <div class="role-card teacher">
+      <h4>Docente · Directora y puente</h4>
+      <ul>
+        <li>Decide cuando hay desacuerdo</li>
+        <li>Prueba en dispositivos reales</li>
+        <li>Filtra qué priorizar</li>
+        <li>Aporta la voz del aula</li>
+        <li>Pasa mensajes entre modelos</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Flujo por fase</h3>
+  <div class="flow">
+    <div class="flow-step"><span class="flow-num">1</span><span>DeepSeek redacta el entregable de la fase.</span></div>
+    <div class="flow-step"><span class="flow-num">2</span><span>La docente lo pasa a Google AI Studio con instrucción de revisar y generar.</span></div>
+    <div class="flow-step"><span class="flow-num">3</span><span>Google AI Studio devuelve código + comentarios.</span></div>
+    <div class="flow-step"><span class="flow-num">4</span><span>La docente pasa el código a DeepSeek.</span></div>
+    <div class="flow-step"><span class="flow-num">5</span><span>DeepSeek hace code review y señala riesgos.</span></div>
+    <div class="flow-step"><span class="flow-num">6</span><span>La docente decide qué se integra.</span></div>
+    <div class="flow-step"><span class="flow-num">7</span><span>Se cierra la fase y se pasa a la siguiente.</span></div>
+  </div>
+
+  <div class="callout warn">
+    <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    <div><strong>Regla de oro:</strong> ninguna fase se cierra sin el visto bueno de los dos modelos. Si hay desacuerdo, la docente decide.</div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SECCIÓN 7 · CRITERIOS DE ACEPTACIÓN
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="section section-accept" id="sec-criterios">
+  <h2 class="section-title"><span class="num">7</span>Criterios de aceptación</h2>
+  <p class="section-sub">14 áreas que cada módulo y cada app deben superar antes de declararse terminados.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th style="width:170px">Área</th><th>Criterio</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Diseño</strong></td><td>Componentes uniformes en todas las apps</td></tr>
+        <tr><td><strong>Responsive</strong></td><td>Uso correcto en celular, tablet, desktop</td></tr>
+        <tr><td><strong>Botonera</strong></td><td>Todos los botones responden correctamente</td></tr>
+        <tr><td><strong>Audio</strong></td><td>Sonidos correctos, sin bloqueos ni duplicaciones</td></tr>
+        <tr><td><strong>Relojes</strong></td><td>Precisión, recuperación, comportamiento en background</td></tr>
+        <tr><td><strong>Persistencia</strong></td><td>Datos conservados y aislados por app</td></tr>
+        <tr><td><strong>PDF</strong></td><td>Exportaciones completas y paginadas correctamente</td></tr>
+        <tr><td><strong>PNG</strong></td><td>Capturas nítidas, sin elementos cortados</td></tr>
+        <tr><td><strong>TTS</strong></td><td>Voces, velocidad y controles operativos</td></tr>
+        <tr><td><strong>Ayuda</strong></td><td>Información contextual correcta</td></tr>
+        <tr><td><strong>Generador estudiante</strong></td><td>Apps generadas funcionales y autónomas</td></tr>
+        <tr><td><strong>Accesibilidad</strong></td><td>Teclado, foco, contraste, lectores de pantalla</td></tr>
+        <tr><td><strong>Rendimiento</strong></td><td>Sin errores críticos ni bloqueos</td></tr>
+        <tr><td><strong>Compatibilidad</strong></td><td>Módulos compatibles con todas las apps que los usan</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Tres niveles de resultado</h3>
+  <ul>
+    <li><strong>✅ Aprobado</strong>: función probada y resultados satisfactorios.</li>
+    <li><strong>🟡 Pendiente</strong>: implementada pero no validada suficientemente.</li>
+    <li><strong>❌ Fallido</strong>: error reproducible que debe corregirse.</li>
+  </ul>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SECCIÓN 8 · ESTADO ACTUAL (EDITABLE)
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="section section-state" id="sec-estado">
+  <h2 class="section-title"><span class="num">8</span>Estado actual · actualizar al final de cada sesión</h2>
+
+  <h3>Datos de esta sesión</h3>
+  <div class="editable" contenteditable="true" data-placeholder="Fecha de esta sesión: XX-XX-XXXX&#10;Sesión número: N&#10;Fase en curso: NÚMERO — NOMBRE&#10;Sub-punto en curso: ej. 1.3 — Modales + ventanas + bottom sheet"></div>
+  <p class="editable-hint">
+    <svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+    Editable: haz clic y escribe directamente.
+  </p>
+
+  <h3>Lo que ya está hecho</h3>
+  <div class="editable" contenteditable="true" data-placeholder="• Entregable 1&#10;• Entregable 2&#10;• Entregable 3"></div>
+
+  <h3>Lo que toca en esta sesión</h3>
+  <div class="editable" contenteditable="true" data-placeholder="• Sub-punto 1&#10;• Sub-punto 2"></div>
+
+  <h3>Pendientes arrastrados de sesiones anteriores</h3>
+  <div class="editable" contenteditable="true" data-placeholder="• Pendiente 1&#10;• Pendiente 2&#10;(Si no hay pendientes, escribe: Ninguno)"></div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SECCIÓN 9 · INSTRUCCIÓN PARA GOOGLE AI STUDIO
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="section section-prompt" id="sec-prompt">
+  <h2 class="section-title"><span class="num">9</span>Instrucción para Google AI Studio · esta sesión</h2>
+
+  <div class="editable" contenteditable="true" data-placeholder="Hola, Google AI Studio. Estamos en la sesión [N], fase [N], sub-punto [N.N].&#10;&#10;Lo que te pido en esta sesión:&#10;1. [Instrucción concreta 1]&#10;2. [Instrucción concreta 2]&#10;3. [Instrucción concreta 3]&#10;&#10;Restricciones para esta sesión:&#10;- [Restricción 1]&#10;- [Restricción 2]&#10;&#10;Formato de entrega esperado:&#10;- [Código / documento / propuesta de diseño / revisión]&#10;- Si es código, que sea completo y funcional, no fragmentos.&#10;- Si propones algo que se sale del plan, márcalo explícitamente como &quot;propuesta fuera de plan&quot;.&#10;&#10;Al final de tu respuesta, incluye:&#10;- Un resumen de lo que entregaste.&#10;- Los riesgos que ves.&#10;- Lo que recomiendas como siguiente paso."></div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     PARTE C · CÓMO ACTUALIZAR
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="section" id="sec-actualizar">
+  <h2 class="section-title"><span class="num">C</span>Cómo actualizar este documento en cada sesión</h2>
+  <p>Al cerrar cada sesión con Google AI Studio, actualiza solo estas tres cosas:</p>
+  <ol>
+    <li><strong>Sección 4</strong> (tabla de fases): cambia el <code>⬜ Pendiente</code> de la fase correspondiente a <code>🟡 En curso</code>, <code>✅ Completada</code> o <code>⚠️ Con pendientes</code>.</li>
+    <li><strong>Sección 8</strong> (estado actual): reescribe completo con la fecha, sesión, fase, lo hecho, lo que toca y pendientes.</li>
+    <li><strong>Sección 9</strong> (instrucción): reescribe completo con lo que le vas a pedir a Google AI Studio en la próxima sesión.</li>
+  </ol>
+  <p>Las secciones 1–3, 5, 6 y 7 son <strong>estables</strong> (solo se tocan si se revisa una decisión o regla).</p>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     PARTE D · BITÁCORA
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="section" id="sec-bitacora">
+  <h2 class="section-title"><span class="num">D</span>Bitácora rápida</h2>
+  <p class="section-sub">Guarda este bloque también como <code>00-bitacora.md</code> para ver el avance en una sola tabla.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:70px">Sesión</th>
+          <th style="width:100px">Fecha</th>
+          <th style="width:70px">Fase</th>
+          <th>Entregable</th>
+          <th style="width:110px">Estado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>—</td><td>0.1</td><td>Backup + repo</td><td><span class="pill-state pending">⬜ Pendiente</span></td></tr>
+        <tr><td>2</td><td>—</td><td>0.2</td><td>00-inventario.md</td><td><span class="pill-state pending">⬜ Pendiente</span></td></tr>
+        <tr><td>3</td><td>—</td><td>0.3</td><td>01-especificacion.md</td><td><span class="pill-state pending">⬜ Pendiente</span></td></tr>
+        <tr><td>4</td><td>—</td><td>0.4</td><td>02-matriz-pruebas.md</td><td><span class="pill-state pending">⬜ Pendiente</span></td></tr>
+        <tr><td>5</td><td>—</td><td>0.5</td><td>03-changelog.md + 04-reglas.md</td><td><span class="pill-state pending">⬜ Pendiente</span></td></tr>
+        <tr><td>6</td><td>—</td><td>1.1</td><td>agz-core.css (tokens + layout)</td><td><span class="pill-state pending">⬜ Pendiente</span></td></tr>
+        <tr><td>…</td><td>—</td><td>…</td><td>…</td><td><span class="pill-state pending">⬜ Pendiente</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+</div>
+</main>
+
+<footer>
+  <div class="fw">
+    <img src="https://cdn.jsdelivr.net/gh/alejandramagna/CIDIBOOK---EINFOCUS@main/CIDIBOOK%20-%20FOOTER%20-%2001.jpg"
+         alt="CIDIBOOK - EINFOCUS - Pie de página" loading="lazy">
+  </div>
+  <p class="fc">
+    <span>App. AGZ</span>
+    <svg viewBox="0 0 100 100" width="8" height="8" aria-hidden="true">
+      <path d="M 50 50 L 50 5 A 45 45 0 0 0 5 50 Z" fill="#92D5E2"/>
+      <path d="M 50 50 L 95 50 A 45 45 0 0 0 50 5 Z" fill="#E63946"/>
+      <path d="M 50 50 L 50 95 A 45 45 0 0 0 95 50 Z" fill="#F9B700"/>
+      <path d="M 50 50 L 5 50 A 45 45 0 0 0 50 95 Z" fill="#14552B"/>
+    </svg>
+    <span>Briefing v1.0 · AGZ-Core v1.3</span>
+  </p>
+</footer>
+
+</div>
+</div>
+
+<div class="toast" id="toast">✓ Briefing copiado al portapapeles</div>
+
+<script>
+(function(){
+  'use strict';
+
+  // ── BRIEFING EN MARKDOWN (lo que se copia) ──
+  function buildMarkdown(){
+    var estado = document.querySelector('#sec-estado .editable').innerText.trim() || '(pendiente de completar)';
+    var hecho = document.querySelectorAll('#sec-estado .editable')[1].innerText.trim() || '(pendiente de completar)';
+    var toca = document.querySelectorAll('#sec-estado .editable')[2].innerText.trim() || '(pendiente de completar)';
+    var pendientes = document.querySelectorAll('#sec-estado .editable')[3].innerText.trim() || 'Ninguno';
+    var instruccion = document.querySelector('#sec-prompt .editable').innerText.trim() || '(pendiente de completar)';
+
+    return [
+      '# AGZ-Core v1.3 · Briefing de sesión',
+      '',
+      '## 1. Identidad del proyecto',
+      '',
+      'Estoy unificando **9 aplicaciones pedagógicas HTML** (próximamente 10) en un Core compartido llamado **AGZ-Core v1.3**. Las apps son herramientas para docentes de idiomas: relojes, escala de notas, ruletas, formación de grupos, memoria, flashcards, vocabulario y material de estudio. Hoy cada app es un HTML autónomo de 68–248 KB que duplica ~30–60 % de código. El objetivo es tener una sola fuente de verdad y regenerar las 9 apps con un builder.',
+      '',
+      '**Restricciones que no se negocian**:',
+      '- Las apps finales deben seguir siendo **HTML autónomos** (se comparten por correo, pendrive, WhatsApp; funcionan sin internet).',
+      '- Deben funcionar en **celular, tablet y desktop**.',
+      '- La app más simple es **Escala de Notas**. La más compleja es **Material de Estudio** (IndexedDB, RTE, parser propio).',
+      '- La docente es **neófita en programación** pero tiene criterio pedagógico excelente. Las explicaciones deben ser claras, sin jerga innecesaria.',
+      '',
+      '## 2. Las 6 decisiones tomadas (no se cambian sin revisión explícita)',
+      '',
+      '1. **Arquitectura híbrida A+B**: fuente modular en `agz-core/` + apps en `apps/XX-*/` + `builder.py` que produce HTML autónomo. CDN solo como opción de distribución, nunca como requisito.',
+      '2. **3 pilotos** (no 1): Escala de Notas, Relojes, Flashcards. Cada uno valida una parte distinta del Core.',
+      '3. **Estilo Flat 2.0**: botones planos (sin `box-shadow` difuso), hover solo en `@media (hover: hover)`, menos modales, bottom sheet en móvil, menos animaciones.',
+      '4. **Documentos primero**: 5 documentos (inventario, especificación, matriz de pruebas, changelog, reglas) antes de escribir una línea de Core.',
+      '5. **10ª app pendiente de confirmar** (probablemente la de quizzes).',
+      '6. **Repo Git + backup v1.2 congelado** en `_backup_v1.2_fecha/`.',
+      '',
+      '## 3. Arquitectura',
+      '',
+      '```',
+      'AGZ-CORE-V1.3/',
+      '├── 00-docs/',
+      '│   ├── 00-inventario.md',
+      '│   ├── 01-especificacion.md',
+      '│   ├── 02-matriz-pruebas.md',
+      '│   ├── 03-changelog.md',
+      '│   └── 04-reglas.md',
+      '├── agz-core/                    ← fuente del Core',
+      '│   ├── agz-core.css',
+      '│   ├── agz-core.js',
+      '│   ├── agz-tts.js',
+      '│   ├── agz-help.js',
+      '│   ├── agz-export.js',
+      '│   ├── agz-symbols.svg',
+      '│   └── assets/',
+      '├── apps-source/                 ← apps limpias (solo lo propio)',
+      '│   ├── 00-prueba/',
+      '│   ├── 01-relojes/',
+      '│   ├── 02-escala-notas/',
+      '│   └── ...',
+      '├── dist/                        ← HTML finales (autónomos)',
+      '├── builder.py',
+      '└── _backup_v1.2_2025-XX-XX/     ← congelado',
+      '```',
+      '',
+      '**Módulos del Core** (13, en orden de dependencias):',
+      '1. `AGZ.design` · tokens, tipografía, variables',
+      '2. `AGZ.layout` · header, footer, contenedores',
+      '3. `AGZ.ui` · botones, modales, toasts, loading',
+      '4. `AGZ.utils` · helpers, focus trap, validaciones',
+      '5. `AGZ.storage` · persistencia con prefijo `agz_<appId>_`',
+      '6. `AGZ.migration` · `cidi_*` → `agz_*`',
+      '7. `AGZ.audio` · WebAudio + recetas base',
+      '8. `AGZ.clock` · HORA/CRONO/ALARMA + Web Worker',
+      '9. `AGZ.export` · PNG/PDF con carga bajo demanda',
+      '10. `AGZ.help` · guía rápida parametrizable',
+      '11. `AGZ.tts` · motor TTS + selector de voces',
+      '12. `AGZ.dataset` · file-drop + textarea + prompt IA',
+      '13. `AGZ.student` · generador de App Estudiante',
+      '',
+      '**Builder**: `builder.py` (~100 líneas) concatena Core + app → HTML autónomo.',
+      '',
+      '## 4. Las 10 fases (con estado actualizado)',
+      '',
+      '| Fase | Descripción | Sesiones | Estado |',
+      '|---|---|---|---|',
+      '| 0 | Documentación y congelación (5 docs) | 2–3 | ⬜ Pendiente |',
+      '| 1 | Core CSS (Flat 2.0) | 4–6 | ⬜ Pendiente |',
+      '| 2 | Core JS básico (utils, ui, storage, audio, clock) | 5–7 | ⬜ Pendiente |',
+      '| 3 | Módulos avanzados (export, help, tts, dataset, student) | 5–7 | ⬜ Pendiente |',
+      '| 4 | Builder | 1–2 | ⬜ Pendiente |',
+      '| 5 | 3 pilotos (Escala, Relojes, Flashcards) | 4–6 | ⬜ Pendiente |',
+      '| 6 | Grupo 1: Ruleta Simple, Ruleta Doble, En-Grupo | 3–4 | ⬜ Pendiente |',
+      '| 7 | Grupo 2: Ayuda-Memoria, Vocabulario | 3–4 | ⬜ Pendiente |',
+      '| 8 | Grupo 3: Material de Estudio | 3–4 | ⬜ Pendiente |',
+      '| 9 | QA integral (4 dispositivos, escenarios críticos) | 3–4 | ⬜ Pendiente |',
+      '| 10 | Publicación v1.3.0 | 1–2 | ⬜ Pendiente |',
+      '',
+      '**Punto de corte seguro**: al terminar la Fase 5 ya hay Core validado + 3 pilotos + builder.',
+      '',
+      '**Leyenda de estado**: ⬜ Pendiente · 🟡 En curso · ✅ Completada · ⚠️ Con pendientes',
+      '',
+      '## 5. Las 6 reglas de mantenimiento (contrato del proyecto)',
+      '',
+      '1. **Una sola fuente de verdad**: ningún módulo compartido se corrige dentro de una app. Se corrige en el Core y se regenera con el builder.',
+      '2. **Ninguna app modifica el Core**: solo lo configura, usa o amplía mediante interfaces autorizadas.',
+      '3. **Cada módulo está documentado**: qué hace, cómo se inicializa, qué parámetros recibe, qué devuelve, qué dependencias tiene, qué apps lo usan, qué versión requiere.',
+      '4. **Versionado independiente**: `AGZ-Core v1.3.0`, `AGZ-Relojes v1.3.0`, etc. Cada app declara la versión del Core que usa.',
+      '5. **No se introducen funcionalidades nuevas durante la migración**: primero se estabiliza y homologa. Las funciones nuevas van a v1.4.',
+      '6. **Ninguna migración sin pruebas de regresión**: una modificación en el Core no debe perjudicar las apps que ya funcionaban.',
+      '',
+      '## 6. Roles y protocolo de colaboración',
+      '',
+      '**Tres participantes**:',
+      '',
+      '- **DeepSeek (arquitecto y gestor del plan)**: mantiene el plan maestro, guarda coherencia, detecta riesgos, hace code review, redacta documentación.',
+      '- **Google AI Studio (product owner técnico y ejecutor)**: propone Flat 2.0, genera archivos grandes de código (CSS/JS), escribe el builder, propone mejoras de UX.',
+      '- **La docente (directora y puente)**: decide cuando hay desacuerdo, prueba en dispositivos reales, filtra qué priorizar, aporta la voz del aula.',
+      '',
+      '**Flujo por fase**:',
+      '1. DeepSeek redacta el entregable de la fase.',
+      '2. La docente lo pasa a Google AI Studio con instrucción de revisar y generar.',
+      '3. Google AI Studio devuelve código + comentarios.',
+      '4. La docente pasa el código a DeepSeek.',
+      '5. DeepSeek hace code review y señala riesgos.',
+      '6. La docente decide qué se integra.',
+      '7. Se cierra la fase y se pasa a la siguiente.',
+      '',
+      '**Regla de oro**: ninguna fase se cierra sin el visto bueno de los dos modelos. Si hay desacuerdo, la docente decide.',
+      '',
+      '## 7. Criterios de aceptación (14 áreas × 3 niveles)',
+      '',
+      '| Área | Criterio |',
+      '|---|---|',
+      '| Diseño | Componentes uniformes en todas las apps |',
+      '| Responsive | Uso correcto en celular, tablet, desktop |',
+      '| Botonera | Todos los botones responden correctamente |',
+      '| Audio | Sonidos correctos, sin bloqueos ni duplicaciones |',
+      '| Relojes | Precisión, recuperación, comportamiento en background |',
+      '| Persistencia | Datos conservados y aislados por app |',
+      '| PDF | Exportaciones completas y paginadas correctamente |',
+      '| PNG | Capturas nítidas, sin elementos cortados |',
+      '| TTS | Voces, velocidad y controles operativos |',
+      '| Ayuda | Información contextual correcta |',
+      '| Generador estudiante | Apps generadas funcionales y autónomas |',
+      '| Accesibilidad | Teclado, foco, contraste, lectores de pantalla |',
+      '| Rendimiento | Sin errores críticos ni bloqueos |',
+      '| Compatibilidad | Módulos compatibles con todas las apps que los usan |',
+      '',
+      '**Tres niveles de resultado**:',
+      '- ✅ **Aprobado**: función probada y resultados satisfactorios.',
+      '- 🟡 **Pendiente**: implementada pero no validada suficientemente.',
+      '- ❌ **Fallido**: error reproducible que debe corregirse.',
+      '',
+      '## 8. Estado actual (ACTUALIZAR AL FINAL DE CADA SESIÓN)',
+      '',
+      '**Datos de esta sesión**:',
+      estado,
+      '',
+      '**Lo que ya está hecho**:',
+      hecho,
+      '',
+      '**Lo que toca en esta sesión**:',
+      toca,
+      '',
+      '**Pendientes arrastrados de sesiones anteriores**:',
+      pendientes,
+      '',
+      '## 9. Instrucción para Google AI Studio (esta sesión)',
+      '',
+      instruccion
+    ].join('\n');
+  }
+
+  // ── COPIAR ──
+  var btnCopy = document.getElementById('btnCopy');
+  var toast = document.getElementById('toast');
+
+  function showToast(msg, ok){
+    if(!toast) return;
+    toast.textContent = msg;
+    toast.style.background = ok ? 'var(--cg)' : 'var(--cr)';
+    toast.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function(){ toast.classList.remove('show'); }, 2600);
+  }
+
+  function copyText(text){
+    if(navigator.clipboard && window.isSecureContext){
+      return navigator.clipboard.writeText(text).then(function(){ return true; })
+        .catch(function(){ return fallbackCopy(text); });
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+  function fallbackCopy(text){
+    try{
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      ta.setAttribute('readonly','');
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch(e){ return false; }
+  }
+
+  if(btnCopy){
+    btnCopy.addEventListener('click', function(){
+      var md = buildMarkdown();
+      copyText(md).then(function(ok){
+        if(ok){
+          btnCopy.classList.add('copied');
+          var orig = btnCopy.innerHTML;
+          btnCopy.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px"><polyline points="20 6 9 17 4 12"/></svg> ¡Copiado!';
+          showToast('✓ Briefing copiado al portapapeles · pégalo en Google AI Studio', true);
+          setTimeout(function(){
+            btnCopy.classList.remove('copied');
+            btnCopy.innerHTML = orig;
+          }, 2800);
+        } else {
+          showToast('No se pudo copiar. Selecciona el texto manualmente.', false);
+        }
+      });
+    });
+  }
+
+  // ── IMPRIMIR ──
+  var btnPrint = document.getElementById('btnPrint');
+  if(btnPrint){
+    btnPrint.addEventListener('click', function(){
+      window.print();
+    });
+  }
+
+  // ── GUARDAR ESTADO EN localStorage ──
+  // Para que al recargar no pierdas lo que escribiste en las secciones editables
+  var editables = document.querySelectorAll('.editable');
+  var STORAGE_KEY = 'agz_briefing_editable_v1';
+
+  // Restaurar
+  try{
+    var saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    editables.forEach(function(el, i){
+      if(saved[i] !== undefined && saved[i] !== ''){
+        el.textContent = saved[i];
+      }
+    });
+  } catch(e){}
+
+  // Guardar al escribir (debounce)
+  var saveTimer = null;
+  function saveAll(){
+    var data = {};
+    editables.forEach(function(el, i){ data[i] = el.textContent; });
+    try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch(e){}
+  }
+  editables.forEach(function(el){
+    el.addEventListener('input', function(){
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(saveAll, 500);
+    });
+    el.addEventListener('blur', saveAll);
+  });
+
+  // Botón para limpiar el estado guardado (por si quiere resetear)
+  var clearBtn = document.createElement('button');
+  clearBtn.className = 'btn btn-ghost';
+  clearBtn.type = 'button';
+  clearBtn.style.marginTop = '12px';
+  clearBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px"><polyline points="1 4 1 10 7 10"/><polyline points="23 20 23 14 17 14"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg> Limpiar estado guardado';
+  clearBtn.addEventListener('click', function(){
+    if(!confirm('¿Borrar todo lo que escribiste en las secciones editables? Esta acción no se puede deshacer.')) return;
+    try{ localStorage.removeItem(STORAGE_KEY); } catch(e){}
+    editables.forEach(function(el){ el.textContent = ''; });
+    showToast('Estado borrado. Puedes empezar de cero.', true);
+  });
+
+  var stateSection = document.getElementById('sec-estado');
+  if(stateSection){
+    var hint = stateSection.querySelectorAll('.editable-hint');
+    if(hint.length) hint[hint.length - 1].parentNode.insertBefore(clearBtn, hint[hint.length - 1].nextSibling);
+  }
+
+})();
+</script>
+</body>
+</html>

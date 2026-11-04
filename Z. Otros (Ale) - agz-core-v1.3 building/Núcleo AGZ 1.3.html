@@ -1,0 +1,286 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Núcleo AGZ 1.3</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: lectura vertical en secciones; las tablas anchas scrollean dentro de su propio contenedor con la primera columna fija. */
+:root{
+  --bg:#F3F4F8; --surface:#FFFFFF; --ink:#1A202C; --muted:#4A5568; --line:#D2DCE2;
+  --on-accent:#FFFFFF; --brand:#3D3D55; --accent:#A80033; --sky:#AFCFE8; --ok:#14552B; --ok-bg:#E3F1E8;
+  --mid:#7A5A00; --mid-bg:#FFF1C7; --no:#6B7280; --no-bg:#EDEEF2; --head-bg:#3D3D55; --head-ink:#FFFFFF;
+  --font:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --on-accent:#14151C; --bg:#14151C; --surface:#1D1F2A; --ink:#EEF0F6; --muted:#B4BAC8; --line:#363949;
+  --brand:#AFCFE8; --accent:#FF7A9C; --sky:#2B3A4C; --ok:#8FD6A8; --ok-bg:#1B3427;
+  --mid:#F5CF6B; --mid-bg:#3B3216; --no:#9AA1B2; --no-bg:#272A37; --head-bg:#2A2D3D; --head-ink:#EEF0F6; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --on-accent:#14151C; --bg:#14151C; --surface:#1D1F2A; --ink:#EEF0F6; --muted:#B4BAC8; --line:#363949;
+  --brand:#AFCFE8; --accent:#FF7A9C; --sky:#2B3A4C; --ok:#8FD6A8; --ok-bg:#1B3427;
+  --mid:#F5CF6B; --mid-bg:#3B3216; --no:#9AA1B2; --no-bg:#272A37; --head-bg:#2A2D3D; --head-ink:#EEF0F6; color-scheme:dark;}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.55;
+  padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));padding-block:28px 56px}
+.wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:40px}
+h1{font-size:clamp(26px,4.5vw,36px);line-height:1.15;margin:0 0 8px;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:21px;margin:0 0 6px;letter-spacing:-.01em;text-wrap:balance}
+h3{font-size:15px;margin:0 0 4px}
+p{margin:0}
+.lead{color:var(--muted);max-width:68ch}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.sec-note{color:var(--muted);max-width:72ch;margin-bottom:14px}
+.find{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.find>div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.find b.n{display:block;font-size:26px;font-weight:700;color:var(--brand);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.find p{color:var(--muted);font-size:14px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--muted);margin-bottom:10px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:13.5px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{background:var(--head-bg);color:var(--head-ink);font-weight:600;font-size:12px;position:sticky;top:0;white-space:nowrap}
+tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
+th.row{background:var(--surface);font-weight:600;position:sticky;left:0;min-width:190px;max-width:230px;z-index:1;border-right:1px solid var(--line)}
+thead th:first-child{position:sticky;left:0;z-index:2}
+td.c{text-align:center;padding:9px 4px;min-width:44px}
+td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.grp th{background:var(--sky);color:var(--ink);font-size:12px;letter-spacing:.06em;text-transform:uppercase;position:static}
+:root[data-theme="dark"] tr.grp th{color:var(--ink)}
+.m{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:6px;font-weight:700;font-size:14px}
+.m.y{background:var(--ok-bg);color:var(--ok)}
+.m.p{background:var(--mid-bg);color:var(--mid)}
+.m.n{background:var(--no-bg);color:var(--no)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+td.txt{min-width:230px;color:var(--muted)}
+td.act{min-width:230px}
+.tag{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+.tag.f{background:var(--ok-bg);color:var(--ok);border-color:transparent}
+.tag.m2{background:var(--mid-bg);color:var(--mid);border-color:transparent}
+.tag.d{background:var(--accent);color:var(--on-accent);border-color:transparent}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;min-width:0}
+.card ul{margin:8px 0 0;padding-left:18px;color:var(--muted)}
+.card li{margin:4px 0}
+.card.rec{border-color:var(--brand);border-width:2px}
+.total{margin-top:12px;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:10px;display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline}
+.total b{font-size:20px;color:var(--brand)}
+.est{font-size:12.5px;color:var(--muted);margin-top:8px}
+ol.ask{margin:8px 0 0;padding-left:20px;color:var(--muted)} ol.ask li{margin:6px 0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">App. AGZ · de la versión 1.2 a la 1.3</div>
+  <h1>Núcleo AGZ: qué comparten hoy tus 9 apps</h1>
+  <p class="lead">Medí las 9 apps que me enviaste (código, estilos, funciones y peso). Abajo está la tabla comparativa, lo que se puede mejorar para celular y tablet, y el paso a paso con dificultad y tiempos estimados.</p>
+</header>
+
+<section aria-labelledby="h-hallazgos">
+  <h2 id="h-hallazgos">Lo más importante que encontré</h2>
+  <div class="find" style="margin-top:12px">
+    <div><b class="n">8 de 9</b><p>apps ya tienen un mini-núcleo (<code>AGZ</code>: audio, utilidades, avisos, relojes, voz). Está copiado en cada archivo y existe en 4 versiones distintas (0.5.2, 0.6.0, 1.0.0 y 1.2). Material de Estudio casi no lo usa.</p></div>
+    <div><b class="n">9 versiones</b><p>de <code>generarPDF</code>: una por app, todas parecidas pero ninguna igual. El pie del PDF tiene 8 variantes y el panel de ayuda entre 5 y 7. Ahí se pierde más tiempo hoy.</p></div>
+    <div><b class="n">0 KB</b><p>de audio o imágenes incrustadas. El peso (217 a 593 KB por archivo) es solo código: 50 a 99 KB de CSS y 103 a 367 KB de JS. Los sonidos se sintetizan, así que pasan al núcleo sin costo.</p></div>
+    <div><b class="n">12–31 %</b><p>del peso de 5 apps es el generador de la app de estudiante, que lleva dentro una copia del código. Es el candidato más claro a unificar.</p></div>
+  </div>
+  <p class="est" style="margin-top:12px">Ajuste a lo que me contaste: la barra de pronunciación está en 3 apps (Ayuda-Memoria, Flashcards y Vocabulario), el botón de IA en 8 (todas menos Relojes) y el modo oscuro solo en Relojes. Las apps de estudiante que generas sí incluyen la barra de pronunciación.</p>
+</section>
+
+<section aria-labelledby="h-matriz">
+  <h2 id="h-matriz">Tabla comparativa: qué comparten, qué se repite y qué mejorar</h2>
+  <p class="sec-note">Cada fila es un elemento que aparece en más de una app. Las columnas 01 a 09 muestran dónde está. Las dos últimas dicen cómo está hoy y qué haría con él en la 1.3.</p>
+  <div class="legend">
+    <span><span class="m y" aria-hidden="true">✓</span> Presente</span>
+    <span><span class="m p" aria-hidden="true">◐</span> Parcial o distinto</span>
+    <span><span class="m n" aria-hidden="true">–</span> No está</span>
+    <span>Desliza la tabla hacia los lados en el celular.</span>
+  </div>
+  <div class="tw" role="region" aria-label="Matriz de funciones compartidas" tabindex="0">
+    <table id="matrix">
+      <thead><tr>
+        <th scope="col">Elemento</th>
+        <th scope="col" title="Relojes">01 Relojes</th><th scope="col" title="Escala de Notas">02 Notas</th>
+        <th scope="col" title="Ruleta Simple">03 Rul. S.</th><th scope="col" title="Ruleta Doble">04 Rul. D.</th>
+        <th scope="col" title="En-Grupo">05 Grupo</th><th scope="col" title="Ayuda-Memoria">06 Memoria</th>
+        <th scope="col" title="Flashcards">07 Cards</th><th scope="col" title="Vocabulario">08 Vocab.</th>
+        <th scope="col" title="Material de Estudio">09 Material</th>
+        <th scope="col">Cómo está hoy</th><th scope="col">En la 1.3</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="est">Las líneas de código idénticas entre apps son un mínimo: el código casi igual no se cuenta. Aun así, entre el 24 % y el 54 % de las líneas de cada app (12 % en Material de Estudio) aparecen tal cual en otras 2 o más apps.</p>
+</section>
+
+<section aria-labelledby="h-peso">
+  <h2 id="h-peso">Peso y desorden por app</h2>
+  <p class="sec-note">Son las cifras que explican por qué se sienten pesadas en celular y por qué cuesta mantenerlas.</p>
+  <div class="tw" role="region" aria-label="Métricas por app" tabindex="0">
+    <table id="metrics">
+      <thead><tr>
+        <th scope="col">App</th><th scope="col">Archivo (KB)</th><th scope="col">JS (KB)</th><th scope="col">CSS (KB)</th>
+        <th scope="col">Líneas repetidas en otras apps</th><th scope="col">Menciones de “modal”</th>
+        <th scope="col">Sombras</th><th scope="col">Degradados</th><th scope="col">Animaciones</th>
+        <th scope="col">Reglas :hover</th><th scope="col">Gen. app estudiante (KB)</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+
+<section aria-labelledby="h-mejoras">
+  <h2 id="h-mejoras">Qué se puede mejorar para celular y para un estilo más plano</h2>
+  <p class="sec-note">Cada punto parte de algo medido en tus archivos. Son propuestas, para que me digas cuáles te gustan.</p>
+  <div class="tw" role="region" aria-label="Mejoras propuestas" tabindex="0">
+    <table id="improve">
+      <thead><tr><th scope="col">Tema</th><th scope="col">Hoy</th><th scope="col">Propuesta para la 1.3</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+
+<section aria-labelledby="h-como">
+  <h2 id="h-como">Cómo se hace</h2>
+  <p class="sec-note">Hay dos formas de armar un núcleo común. Te recomiendo la primera porque no cambia cómo usas y compartes tus apps hoy.</p>
+  <div class="two">
+    <div class="card rec">
+      <span class="tag f">Recomendada</span>
+      <h3 style="margin-top:8px">A. Núcleo en archivos + app final de un solo HTML</h3>
+      <p style="color:var(--muted)">El núcleo vive en archivos separados (estilos, audio, ayuda, exportación). Cada app solo tiene lo suyo. Un script arma el HTML final, igual al que usas ahora.</p>
+      <ul>
+        <li>Arreglas algo una vez y regeneras las 9 apps.</li>
+        <li>Cada archivo sigue siendo autónomo: se comparte por correo o pendrive.</li>
+        <li>El generador de app de estudiante usa el mismo núcleo.</li>
+        <li>Necesitas guardar el código fuente en tu GitHub (ya usas jsDelivr desde ahí). Yo armo el ensamblado en cada sesión.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag">Alternativa</span>
+      <h3 style="margin-top:8px">B. Núcleo publicado en internet (CDN)</h3>
+      <p style="color:var(--muted)">Las apps cargan <code>agz-core@1.3.0</code> desde jsDelivr y pesan mucho menos.</p>
+      <ul>
+        <li>Archivos mucho más livianos y con caché.</li>
+        <li>Sin internet no abren, y hoy ya dependen de la red para PDF, PNG y la fuente.</li>
+        <li>Las apps de estudiante descargables igual necesitarían llevar el núcleo adentro.</li>
+        <li>Se puede sumar después, desde la opción A, si lo necesitas.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 style="margin:26px 0 8px">Paso a paso, con dificultad y tiempo</h3>
+  <div class="tw" role="region" aria-label="Fases del plan" tabindex="0">
+    <table id="plan">
+      <thead><tr><th scope="col">Fase</th><th scope="col">Qué se hace</th><th scope="col">Dificultad</th><th scope="col">Sesiones</th><th scope="col">Dónde se necesita tu ojo</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <div class="total">
+    <span><b>≈ 20–28 sesiones</b> de 1 a 2 horas</span>
+    <span>unas <b>6 semanas</b> a ritmo de 4 sesiones por semana</span>
+  </div>
+  <p class="est">Son estimaciones mías sobre lo que vi en el código, no un cálculo exacto. Lo más incierto es Material de Estudio. Puedes parar después de la fase 5 y ya tendrías una app completa en 1.3 y un núcleo probado.</p>
+</section>
+
+<section aria-labelledby="h-sig">
+  <h2 id="h-sig">Para seguir necesito que decidas</h2>
+  <ol class="ask">
+    <li>Si vamos con la opción A (recomendada) o con la B.</li>
+    <li>Si el piloto es <b>Escala de Notas</b>, la app más simple, o prefieres otra.</li>
+    <li>Cuáles de las mejoras de la sección anterior quieres sí o sí. Mi sugerencia: botones planos, menos modales, hover solo en escritorio y confirmaciones dentro de la página.</li>
+    <li>Me llegaron 9 apps y mencionaste unas 10. Si falta alguna (por ejemplo la de quizzes), envíala para incluirla en la tabla.</li>
+  </ol>
+</section>
+
+</div>
+
+<script>
+var APPS=['01','02','03','04','05','06','07','08','09'];
+var G=function(t){return '<tr class="grp"><th scope="colgroup" colspan="12">'+t+'</th></tr>'};
+var rows=[
+ G('Visual'),
+ ['Paleta AGZ (11 colores)','yyyyyyyyy','Mismos valores en las 9 apps.','Pasa a variables del núcleo, con modo oscuro incluido.'],
+ ['Tipografía Inter','yyyyyyyyy','Se descarga desde internet en cada app (3 pesos).','Cargarla una sola vez, con tipografía del sistema como respaldo.'],
+ ['Encabezado y pie CIDIBOOK','yyyyyyyyy','Mismas imágenes desde tu repositorio, con el marcado repetido en cada archivo.','Un componente de encabezado y pie. En celular, versión compacta.'],
+ ['Botonera (mbtn, botones de ayuda, reloj…)','yyyyyyyyy','Misma familia de clases, con 27 a 145 botones por app y estilos propios.','4 tipos de botón planos: principal, secundario, ícono y peligro.'],
+ ['Modo oscuro','ynnnnnnnn','Solo Relojes lo tiene.','Un interruptor del núcleo para todas.'],
+ G('Interfaz'),
+ ['Panel de ayuda (arrastrable, con buscador)','yyyyyyyyy','Más de 45 clases CSS idénticas en las 9. Pesa 13 a 16 KB de CSS por app y el JS tiene 5 a 7 variantes.','Un solo componente. En celular, hoja inferior en vez de ventana flotante.'],
+ ['Avisos (toast) y pantalla de carga','ynyyyyyyn','Presentes en 7 apps, cada una con su propia versión de las funciones.','Un solo sistema de avisos y de carga.'],
+ ['Relojes y hora actual (AGZ.clock)','ynyyyyyyn','Está en 7 apps. Escala de Notas y Material de Estudio no lo usan.','Un módulo de reloj opcional que cada app activa.'],
+ ['Botón de IA (Gemini)','nyyyyyyyy','Mismo enlace en 8 apps, con 5 versiones del texto de ayuda a la IA.','Un botón y un constructor de prompt con parámetros por app.'],
+ ['Reiniciar','yyyyyyyyy','En las 9, con lógica propia en cada una.','Mismo botón y misma confirmación.'],
+ ['Mezclar y ordenar ABC','nnnyyyyyy','En 6 apps.','Un componente de orden y mezcla.'],
+ G('Funciones'),
+ ['Sonidos sintetizados (15)','yyyyyyyyp','8 apps usan AGZ.audio. Material de Estudio crea su propio audio cada vez que suena.','Un solo audio con los mismos 15 sonidos en todas.'],
+ ['Exportar a PDF (jsPDF)','yyyyyyyyy','Hay 9 versiones distintas de generarPDF (unos 7,5 KB cada una).','Un motor de PDF único, con el pie del PDF compartido.'],
+ ['Exportar a PNG (html2canvas)','yyyyyyyyy','En las 9, esperando fuentes e imágenes de forma distinta.','Un motor de PNG único, junto al de PDF.'],
+ ['Guardar y cargar JSON','nnyyyyyyy','En 7 apps. Relojes y Escala de Notas no.','Un solo formato y una sola ventana de carga.'],
+ ['Cargar set con vista previa','nnynyyyny','En 5 apps, con la misma función base.','Un componente de carga con vista previa.'],
+ ['Generar app para el estudiante','nnypnyyyy','Hecho en 5 apps y cada una lleva una copia del código dentro (33 a 106 KB). Ruleta Doble tiene una vista de estudiante dentro de la app.','Un generador único que usa el núcleo. Es lo que más reduce el peso.'],
+ ['Barra de pronunciación (voz del navegador)','nnnnnyyyn','Solo en Ayuda-Memoria, Flashcards y Vocabulario.','Módulo de voz opcional del núcleo.'],
+ ['Guardado en el navegador (localStorage)','yyyyyyyyy','En las 9. Material de Estudio además usa IndexedDB.','Una capa de guardado con nombres de clave comunes.'],
+ ['Accesibilidad base (aria, diálogos, movimiento reducido)','yyyyyyyyy','En las 9. El foco dentro de los diálogos solo está en 3.','Se aplica igual en todos los diálogos del núcleo.'],
+ ['Funcionar sin internet','nnnnnnnnn','Ninguna: PDF, PNG y la fuente se descargan de la red y no hay modo sin conexión.','Guardar las librerías dentro del archivo para clase sin wifi.']
+];
+var tb=document.querySelector('#matrix tbody'),h='';
+var L={y:['✓','Presente'],p:['◐','Parcial o distinto'],n:['–','No está']};
+rows.forEach(function(r){
+  if(typeof r==='string'){h+=r;return;}
+  h+='<tr><th scope="row" class="row">'+r[0]+'</th>';
+  r[1].split('').forEach(function(c){h+='<td class="c"><span class="m '+c+'" aria-hidden="true">'+L[c][0]+'</span><span class="sr">'+L[c][1]+'</span></td>'});
+  h+='<td class="txt">'+r[2]+'</td><td class="act">'+r[3]+'</td></tr>';
+});
+tb.innerHTML=h;
+
+var M=[
+ ['01 Relojes',228,109,71,'24 %',86,81,13,26,95,'–'],
+ ['02 Escala de Notas',215,112,70,'30 %',60,73,12,22,56,'–'],
+ ['03 Ruleta Simple',262,167,53,'47 %',46,60,10,21,72,68],
+ ['04 Ruleta Doble',244,131,59,'45 %',89,58,11,20,79,'–'],
+ ['05 En-Grupo',217,103,61,'52 %',52,63,11,17,99,'–'],
+ ['06 Ayuda-Memoria',272,181,50,'54 %',104,52,13,15,63,78],
+ ['07 Flashcards',341,204,78,'34 %',131,81,20,16,85,106],
+ ['08 Vocabulario',254,152,59,'26 %',138,57,12,12,63,33],
+ ['09 Material de Estudio',579,367,99,'12 %',242,119,22,23,133,84]
+];
+document.querySelector('#metrics tbody').innerHTML=M.map(function(r){
+  return '<tr><th scope="row" class="row">'+r[0]+'</th>'+r.slice(1).map(function(v){return '<td class="num">'+v+'</td>'}).join('')+'</tr>';
+}).join('');
+
+var I=[
+ ['Hover en pantallas táctiles','56 a 133 reglas :hover por app y casi ninguna limitada a ratón. En el celular el efecto queda “pegado” después de tocar.','Los efectos hover solo se aplican en dispositivos con ratón. Un estado “presionado” simple para el dedo.'],
+ ['Sombras','52 a 119 por app, con muchos valores distintos.','Tres niveles fijos (ninguna, panel, diálogo) y bordes finos. Los botones quedan sin sombra.'],
+ ['Degradados','10 a 22 por app.','Colores planos de la paleta. Un degradado solo donde cumpla una función.'],
+ ['Animaciones','12 a 26 animaciones definidas por app. Solo 1 a 5 menciones de movimiento reducido por app.','Unas 5 comunes (aparecer, deslizar panel, girar, pulso del reloj) y todas respetan movimiento reducido. Se mantienen las de las ruletas y el confeti, que son parte del juego.'],
+ ['Ventanas modales','46 a 242 menciones de modal por app. En Material de Estudio hay 242.','Una sola ventana a la vez. En celular, hoja inferior. Lo simple pasa a paneles dentro de la página.'],
+ ['Confirmaciones del navegador','alert, confirm y prompt aparecen en 8 de las 9 apps. Bloquean la pantalla y se ven distintos en cada navegador.','Confirmaciones dentro de la página, con el mismo estilo del núcleo.'],
+ ['Tamaño de los botones táctiles','Pocas reglas fijan 44 px (2 a 14 por app).','Una medida única de 44 px para todo botón y campo.'],
+ ['Alto de pantalla y bordes del teléfono','Todas mezclan 100vh con 100dvh, y Material de Estudio no considera las zonas seguras (notch y barra inferior).','100dvh y zonas seguras en todas, desde el núcleo.'],
+ ['Eventos escritos en el HTML (onclick)','De 0 a 38 por app. Flashcards tiene 38, Ayuda-Memoria 18 y Relojes 16.','Un solo patrón de eventos. El código queda más corto y el núcleo se comparte sin conflictos.'],
+ ['Peso y arranque','217 a 593 KB por archivo. Fuentes, PDF y PNG se bajan de internet cada vez.','Núcleo único, generador de app de estudiante compartido y librerías guardadas. Meta propuesta: bajar cerca de un tercio en las apps medianas, por confirmar al migrar la primera.'],
+ ['Celular, tablet y escritorio','Todas tienen puntos de quiebre, pero con 5 a 9 medidas distintas por app.','Tres tamaños comunes (celular, tablet, escritorio). Material de Estudio, Ruleta Doble y la edición larga de Ayuda-Memoria pueden quedar como escritorio primero, con la vista de estudiante pensada para celular.']
+];
+document.querySelector('#improve tbody').innerHTML=I.map(function(r){
+  return '<tr><th scope="row" class="row">'+r[0]+'</th><td class="txt">'+r[1]+'</td><td class="act">'+r[2]+'</td></tr>';
+}).join('');
+
+var P=[
+ ['0','Congelar la v1.2: copiar los 9 archivos a una carpeta o repositorio “v1.2” para poder volver.','f:Fácil','—','Solo guardar y nombrar.'],
+ ['1','Diseño del núcleo: paleta, tipografía, botones planos, niveles de sombra, hojas y ventanas, modo oscuro. Una página-catálogo con todos los componentes.','m:Media','1–2','Aquí. Tú decides cómo se ve el estilo plano.'],
+ ['2','Código del núcleo: audio, utilidades, avisos, confirmaciones, relojes, voz y panel de ayuda. Se elige la mejor de cada variante.','m:Media–alta','2–3','Poco. Pruebas rápidas de sonido y ayuda.'],
+ ['3','Motor único de PDF y PNG (hoy hay 9 versiones).','d:Alta','1–2','Aquí. Comparamos PDF de la v1.2 y la v1.3 en papel y en pantalla.'],
+ ['4','Generador único de app para el estudiante.','d:Alta','2–3','Probar una app de estudiante en tu celular.'],
+ ['5','Piloto: migrar Escala de Notas y probarla en celular, tablet y escritorio. Se corrige el núcleo con lo que salga.','m:Media','1–2','Aquí. Es la prueba de que el núcleo funciona.'],
+ ['6','Migrar una por una: Relojes, En-Grupo, Ruleta Simple, Ruleta Doble, Ayuda-Memoria, Vocabulario y Flashcards.','m:Media','10–12','Probar cada una con tu lista de verificación v1.3.'],
+ ['7','Material de Estudio: la más grande (579 KB) y la que menos usa el núcleo hoy.','d:Alta','3–4','Aquí. Es la más compleja de revisar.'],
+ ['8','Pruebas finales en 3 dispositivos y publicación de la v1.3.','f:Fácil–media','1–2','Tú y yo.']
+];
+document.querySelector('#plan tbody').innerHTML=P.map(function(r){
+  var d=r[2].split(':');
+  return '<tr><th scope="row" class="row" style="min-width:60px">'+r[0]+'</th><td class="txt" style="color:var(--ink);min-width:300px">'+r[1]+'</td><td><span class="tag '+(d[0]==='f'?'f':d[0]==='m'?'m2':'d')+'">'+d[1]+'</span></td><td class="num">'+r[3]+'</td><td class="txt">'+r[4]+'</td></tr>';
+}).join('');
+</script>
+
+</body></html>

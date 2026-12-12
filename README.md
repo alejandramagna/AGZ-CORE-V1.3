@@ -12,4 +12,4 @@ Núcleo y apps de la suite AGZ (CIDIBOOK).
 
 Esta copia es de noviembre de 2026. La versión de trabajo más reciente está en el computador de la autora.
 
-Prof. Alejandra García Ziehe · Centro de Idiomas UACh
+Alejandra García Ziehe
